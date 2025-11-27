@@ -1,0 +1,19 @@
+<div class="dynamic-field" [formGroup]="form">
+  @switch (config.type) {
+    @case ('text') {
+      <app-text-field
+        [config]="config"
+        [control]="control">
+      </app-text-field>
+    }
+    @case ('select') {
+      <app-select-field
+        [config]="config"
+        [control]="control">
+      </app-select-field>
+    }
+    @default {
+      <span>Nieobsługiwany typ pola: {{ config.type }}</span>
+    }
+  }
+</div>

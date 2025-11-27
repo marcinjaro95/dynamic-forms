@@ -1,11 +1,40 @@
-import { Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+
+import { DynamicForm } from './dynamic-forms/components/dynamic-form/dynamic-form';
+import { DynamicFormConfig } from './dynamic-forms/models/dynamic-form';
 
 @Component({
   selector: 'app-root',
-  imports: [],
+  standalone: true,
+  imports: [DynamicForm],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrls: ['./app.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
-  protected readonly title = signal('dynamic-forms');
+  title = 'Dynamic Forms Demo';
+
+  formConfig: DynamicFormConfig = {
+    fields: [
+      {
+        type: 'text',
+        name: 'firstName',
+        label: 'Imię',
+        placeholder: 'Wpisz imię',
+        validators: ['required', 'minLength:3']
+      },
+      {
+        type: 'select',
+        name: 'country',
+        label: 'Kraj',
+        placeholder: 'Wybierz kraj',
+        optionsUrl: 'assets/mock-countries.json'
+      }
+    ]
+  };
+
+  onSubmit(value: any) {
+    console.log('Form value:', value);
+    alert('Zobacz konsolę – wartości formularza są tam zalogowane.');
+  }
 }

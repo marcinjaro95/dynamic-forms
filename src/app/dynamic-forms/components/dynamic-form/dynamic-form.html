@@ -1,0 +1,19 @@
+@if (form) {
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="dynamic-form">
+    @for (field of config.fields; track field) {
+      <app-dynamic-field
+        [config]="field"
+        [form]="form">
+      </app-dynamic-field>
+    }
+    <button type="submit" class="submit-btn">
+      Zapisz
+    </button>
+    <pre class="debug">
+      Form value:
+      {{ form.value | json }}
+      Form status:
+      {{ form.status }}
+    </pre>
+  </form>
+}

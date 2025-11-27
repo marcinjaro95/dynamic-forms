@@ -1,0 +1,30 @@
+<div class="field">
+  @if (config.label) {
+    <label>
+      {{ config.label }}
+    </label>
+  }
+
+  <input
+    type="text"
+    [attr.name]="config.name"
+    [placeholder]="config.placeholder"
+    [formControl]="control"/>
+
+  @if (control.dirty && control.invalid) {
+    <div class="error">
+      @if (control.errors?.['required']) {
+        <span>Pole wymagane.</span>
+      }
+      @if (control.errors?.['minlength']) {
+        <span>Za krótka wartość.</span>
+      }
+      @if (control.errors?.['email']) {
+        <span>Niepoprawny email.</span>
+      }
+      @if (control.errors?.['forbiddenName']) {
+        <span>Niedozwolona wartość.</span>
+      }
+    </div>
+  }
+</div>

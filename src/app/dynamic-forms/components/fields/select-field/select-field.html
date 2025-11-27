@@ -1,0 +1,29 @@
+<div class="field">
+  @if (config.label) {
+    <label>
+      {{ config.label }}
+    </label>
+  }
+
+  <select
+    [attr.name]="config.name"
+    [formControl]="control">
+    <option [ngValue]="null">
+      {{ config.placeholder || 'Wybierz...' }}
+    </option>
+
+    @for (opt of (options$ | async); track opt) {
+      <option [ngValue]="opt.value">
+        {{ opt.label }}
+      </option>
+    }
+  </select>
+
+  @if (control.dirty && control.invalid) {
+    <div class="error">
+      @if (control.errors?.['required']) {
+        <span>Pole wymagane.</span>
+      }
+    </div>
+  }
+</div>
